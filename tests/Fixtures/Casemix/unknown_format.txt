@@ -1,0 +1,3 @@
+Ini adalah dokumen catatan bebas tanpa pemisah kolom yang konsisten.
+Baris kedua hanya berisi teks narasi laporan harian rumah sakit tanpa struktur tabel.
+Baris ketiga juga tidak memiliki pola delimiter atau panjang tetap yang seragam.

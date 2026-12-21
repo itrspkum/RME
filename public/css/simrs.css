@@ -1,0 +1,295 @@
+:root {
+    --simrs-blue-900: #0a2e5c;
+    --simrs-blue-800: #0d47a1;
+    --simrs-blue-600: #0d6efd;
+    --simrs-blue-100: #e8f1ff;
+    --simrs-bg: #f4f7fb;
+    --simrs-border: #e2e8f0;
+    --simrs-sidebar-width: 270px;
+}
+
+body {
+    background-color: var(--simrs-bg);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+}
+
+/* Sidebar */
+.simrs-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.simrs-sidebar {
+    width: var(--simrs-sidebar-width);
+    background: linear-gradient(180deg, var(--simrs-blue-900) 0%, #0d3b75 100%);
+    color: #e2e8f0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.25s ease;
+    z-index: 1030;
+}
+
+.simrs-sidebar.collapsed {
+    margin-left: calc(var(--simrs-sidebar-width) * -1);
+}
+
+.simrs-brand {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.simrs-brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: #ffffff;
+}
+
+.simrs-nav {
+    padding: 0.75rem 0.75rem 1.5rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.simrs-nav-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(226, 232, 240, 0.58);
+    padding: 0.85rem 0.75rem 0.35rem;
+}
+
+.simrs-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.55rem 0.8rem;
+    border-radius: 8px;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 2px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.simrs-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.simrs-nav-link.active {
+    background-color: var(--simrs-blue-600);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(13, 110, 253, 0.35);
+}
+
+.simrs-nav-link.upcoming {
+    color: rgba(226, 232, 240, 0.65);
+    cursor: pointer;
+}
+
+.simrs-nav-link .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+/* Main Content */
+.simrs-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.simrs-topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--simrs-border);
+    padding: 0.65rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.simrs-content {
+    padding: 1.25rem;
+    flex: 1;
+}
+
+.simrs-footer {
+    background-color: #ffffff;
+    border-top: 1px solid var(--simrs-border);
+    padding: 0.75rem 1.25rem;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Cards & KPIs */
+.card {
+    border: 1px solid var(--simrs-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--simrs-border);
+    padding: 0.85rem 1.15rem;
+    font-weight: 600;
+}
+
+.kpi-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.kpi-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+/* Login Page */
+.login-shell {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a2e5c 0%, #0d6efd 65%, #e8f1ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.login-card {
+    max-width: 960px;
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(10, 46, 92, 0.25);
+}
+
+.login-hero {
+    background: linear-gradient(160deg, #0a2e5c 0%, #0d47a1 100%);
+    color: #ffffff;
+    padding: 2.5rem;
+}
+
+/* Tables */
+.table > thead th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom-width: 1px;
+}
+
+@media (max-width: 991.98px) {
+    .simrs-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        margin-left: calc(var(--simrs-sidebar-width) * -1);
+    }
+
+    .simrs-sidebar.mobile-open {
+        margin-left: 0;
+    }
+}
+
+/* Enterprise Executive Theme Enhancements (Navy, White, Light Blue, Green) */
+:root {
+    --simrs-green-600: #15803d;
+    --simrs-green-100: #dcfce7;
+}
+
+.exec-hero-banner {
+    background: linear-gradient(120deg, var(--simrs-blue-900) 0%, var(--simrs-blue-800) 65%, #0f766e 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 1.15rem 1.4rem;
+    box-shadow: 0 8px 20px rgba(10, 46, 92, 0.14);
+}
+
+.exec-kpi-tile {
+    border-left: 4px solid var(--simrs-blue-800);
+    background: #ffffff;
+}
+
+.exec-kpi-tile.green {
+    border-left-color: var(--simrs-green-600);
+}
+
+.exec-kpi-tile.lightblue {
+    border-left-color: #0284c7;
+}
+
+.exec-kpi-tile.amber {
+    border-left-color: #d97706;
+}
+
+.exec-kpi-tile.danger {
+    border-left-color: #dc2626;
+}
+
+.simrs-dt-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+}
+
+th.simrs-sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+th.simrs-sortable:hover {
+    background-color: var(--simrs-blue-100);
+}
+
+@media print {
+    .simrs-sidebar,
+    .simrs-topbar,
+    .simrs-footer,
+    .no-print,
+    .simrs-dt-toolbar {
+        display: none !important;
+    }
+
+    .simrs-content {
+        padding: 0 !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+    }
+}
